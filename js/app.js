@@ -1,8 +1,5 @@
-// La lista de tareas de desarrollo PHP: un arreglo de objetos.
-const tareas = [
-  { titulo: "Configurar conexión PDO con MySQL", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Validar login con sesiones ($_SESSION)", prioridad: "baja", estado: "completada" },
-];
+// Arreglo vacío que se llenará de forma asíncrona desde datos/actividades.json
+let tareas = [];
 
 // Referencias a los elementos del DOM
 const lista = document.querySelector("#lista-tareas");
@@ -53,6 +50,20 @@ function renderTareas() {
     contenedorBotones.append(completar, borrar);
     li.append(texto, contenedorBotones);
     lista.append(li);
+  }
+}
+
+// Cargar las tareas desde el archivo JSON externo al arrancar
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/actividades.json");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar el archivo de datos");
+    }
+    tareas = await respuesta.json();
+    renderTareas();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
   }
 }
 
@@ -120,5 +131,5 @@ function listar() {
   }
 }
 
-// Renderizado inicial al cargar la página
-renderTareas();
+// Arranque asíncrono de la aplicación
+cargarTareas();

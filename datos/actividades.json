@@ -1,0 +1,5 @@
+[
+  { "titulo": "Configurar conexión PDO con MySQL", "prioridad": "alta", "estado": "pendiente" },
+  { "titulo": "Validar login con sesiones ($_SESSION)", "prioridad": "baja", "estado": "completada" },
+  { "titulo": "Crear endpoint REST para productos en PHP", "prioridad": "media", "estado": "pendiente" }
+]
